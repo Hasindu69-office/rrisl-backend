@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_library_librarian_profiles",
+  "info": {
+    "displayName": "librarian-profile",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "required": true
+    },
+    "role": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "required": true
+    },
+    "education": {
+      "type": "text",
+      "minLength": 3,
+      "required": true
+    },
+    "email": {
+      "type": "component",
+      "component": "shared.emails",
+      "repeatable": true,
+      "max": 3
+    },
+    "phone": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "paragraph": {
+      "type": "component",
+      "component": "estate-substation.paragraph",
+      "repeatable": true,
+      "max": 3
+    },
+    "portrait": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  },
+  "config": {}
+}
