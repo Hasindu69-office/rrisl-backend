@@ -83,6 +83,7 @@
     "update-gpb-achievements": "node scripts/departments/genetics-and-plant-breeding/update-achievements.js",
     "update-gpb-publications": "node scripts/departments/genetics-and-plant-breeding/update-publications.js",
     "update-gpb-recommendations": "node scripts/departments/genetics-and-plant-breeding/update-recommendations.js",
+    "update-library-page": "node scripts/library/update-library-page.js",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },

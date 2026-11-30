@@ -1909,6 +1909,111 @@ export interface HomeSupportTheIndustrySection extends Struct.ComponentSchema {
   };
 }
 
+export interface LibraryArticleFeature extends Struct.ComponentSchema {
+  collectionName: 'components_library_article_features';
+  info: {
+    displayName: 'article-feature';
+    icon: 'file';
+  };
+  attributes: {
+    buttonLabel: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+        minLength: 2;
+      }> &
+      Schema.Attribute.DefaultTo<'Read article'>;
+    document: Schema.Attribute.Media<'files'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+        minLength: 2;
+      }>;
+    supportingText: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 400;
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 3;
+      }>;
+  };
+}
+
+export interface LibraryLibrarianProfile extends Struct.ComponentSchema {
+  collectionName: 'components_library_librarian_profiles';
+  info: {
+    displayName: 'librarian-profile';
+    icon: 'user';
+  };
+  attributes: {
+    education: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        minLength: 3;
+      }>;
+    email: Schema.Attribute.Component<'shared.emails', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3;
+        },
+        number
+      >;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+        minLength: 3;
+      }>;
+    paragraph: Schema.Attribute.Component<'estate-substation.paragraph', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3;
+        },
+        number
+      >;
+    phone: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 50;
+      }>;
+    portrait: Schema.Attribute.Media<'images'>;
+    role: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 3;
+      }>;
+  };
+}
+
+export interface LibraryServiceItem extends Struct.ComponentSchema {
+  collectionName: 'components_library_service_items';
+  info: {
+    displayName: 'service-item';
+    icon: 'bulletList';
+  };
+  attributes: {
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+      }>;
+    requestform: Schema.Attribute.Media<'files'>;
+    requestformlabel: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+        minLength: 2;
+      }> &
+      Schema.Attribute.DefaultTo<'Request form'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+        minLength: 2;
+      }>;
+  };
+}
+
 export interface SharedAlbumcard extends Struct.ComponentSchema {
   collectionName: 'components_shared_albumcards';
   info: {
@@ -2715,6 +2820,9 @@ declare module '@strapi/strapi' {
       'home.service-card': HomeServiceCard;
       'home.services-section': HomeServicesSection;
       'home.support-the-industry-section': HomeSupportTheIndustrySection;
+      'library.article-feature': LibraryArticleFeature;
+      'library.librarian-profile': LibraryLibrarianProfile;
+      'library.service-item': LibraryServiceItem;
       'shared.albumcard': SharedAlbumcard;
       'shared.breadcrumb-item': SharedBreadcrumbItem;
       'shared.button': SharedButton;
