@@ -7248,7 +7248,7 @@ export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
         maxLength: 100;
         minLength: 3;
       }> &
-      Schema.Attribute.DefaultTo<'Contact RRISL for service availability, sample submission guidance, and fee details.'>;
+      Schema.Attribute.DefaultTo<'Contact RRISL for service availability, guidance, and fee details.'>;
     ctatitle: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -7260,7 +7260,7 @@ export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
         maxLength: 100;
         minLength: 3;
       }> &
-      Schema.Attribute.DefaultTo<'Need more information about a testing service?'>;
+      Schema.Attribute.DefaultTo<'Need more information about a service?'>;
     ctaurl: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -7289,29 +7289,6 @@ export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
       'oneToMany',
       'api::services-page.services-page'
     >;
-    nameofthetestlabel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }> &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-        minLength: 3;
-      }> &
-      Schema.Attribute.DefaultTo<'Name of the test'>;
-    numberlabel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }> &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-      }> &
-      Schema.Attribute.DefaultTo<'No'>;
     pagehero: Schema.Attribute.Component<'shared.page-hero', false> &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -7320,47 +7297,7 @@ export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
         };
       }>;
     publishedAt: Schema.Attribute.DateTime;
-    samplesubmissionpopupImage: Schema.Attribute.Media<'images'> &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
     sectionheader: Schema.Attribute.Component<'shared.section-header', false> &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
-    servicehighlights: Schema.Attribute.Component<'shared.highlights', true> &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }> &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 3;
-        },
-        number
-      >;
-    testingdescription: Schema.Attribute.Text &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }> &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 255;
-        minLength: 3;
-      }>;
-    testingservicesheader: Schema.Attribute.Component<
-      'shared.section-header',
-      false
-    > &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -8323,127 +8260,6 @@ export interface ApiTenderTender extends Struct.CollectionTypeSchema {
         maxLength: 255;
         minLength: 3;
       }>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiTestingServiceCategoryTestingServiceCategory
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'testing_service_categories';
-  info: {
-    displayName: 'testing service category';
-    pluralName: 'testing-service-categories';
-    singularName: 'testing-service-category';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  pluginOptions: {
-    i18n: {
-      localized: true;
-    };
-  };
-  attributes: {
-    categoryname: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }> &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-        minLength: 3;
-      }>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::testing-service-category.testing-service-category'
-    >;
-    publishedAt: Schema.Attribute.DateTime;
-    sortorder: Schema.Attribute.Integer &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }> &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 4;
-          min: 1;
-        },
-        number
-      >;
-    testing_services: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::testing-service.testing-service'
-    >;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiTestingServiceTestingService
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'testing_services';
-  info: {
-    displayName: 'testing service';
-    pluralName: 'testing-services';
-    singularName: 'testing-service';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  pluginOptions: {
-    i18n: {
-      localized: true;
-    };
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::testing-service.testing-service'
-    >;
-    publishedAt: Schema.Attribute.DateTime;
-    servicename: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }> &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-        minLength: 3;
-      }>;
-    sortorder: Schema.Attribute.Integer &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }> &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 100;
-        },
-        number
-      >;
-    testing_service_category: Schema.Attribute.Relation<
-      'manyToOne',
-      'api::testing-service-category.testing-service-category'
-    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -10245,8 +10061,6 @@ declare module '@strapi/strapi' {
       'api::statistc.statistc': ApiStatistcStatistc;
       'api::statistics-page.statistics-page': ApiStatisticsPageStatisticsPage;
       'api::tender.tender': ApiTenderTender;
-      'api::testing-service-category.testing-service-category': ApiTestingServiceCategoryTestingServiceCategory;
-      'api::testing-service.testing-service': ApiTestingServiceTestingService;
       'api::training-program-category.training-program-category': ApiTrainingProgramCategoryTrainingProgramCategory;
       'api::training-program-page.training-program-page': ApiTrainingProgramPageTrainingProgramPage;
       'api::training-program.training-program': ApiTrainingProgramTrainingProgram;

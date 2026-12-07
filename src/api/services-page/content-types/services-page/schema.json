@@ -48,75 +48,6 @@
       "minLength": 3,
       "required": true
     },
-    "samplesubmissionpopupImage": {
-      "type": "media",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "multiple": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "servicehighlights": {
-      "type": "component",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "component": "shared.highlights",
-      "repeatable": true,
-      "required": true,
-      "max": 3
-    },
-    "testingservicesheader": {
-      "type": "component",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "component": "shared.section-header",
-      "repeatable": false,
-      "required": true
-    },
-    "testingdescription": {
-      "type": "text",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "minLength": 3,
-      "maxLength": 255,
-      "required": true
-    },
-    "numberlabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "No",
-      "maxLength": 100,
-      "required": true
-    },
-    "nameofthetestlabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Name of the test",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
     "ctatitle": {
       "type": "string",
       "pluginOptions": {
@@ -124,7 +55,7 @@
           "localized": true
         }
       },
-      "default": "Need more information about a testing service?",
+      "default": "Need more information about a service?",
       "minLength": 3,
       "maxLength": 100,
       "required": true
@@ -136,7 +67,7 @@
           "localized": true
         }
       },
-      "default": "Contact RRISL for service availability, sample submission guidance, and fee details.",
+      "default": "Contact RRISL for service availability, guidance, and fee details.",
       "minLength": 3,
       "maxLength": 100,
       "required": true
