@@ -1258,9 +1258,6 @@ export interface EstateSubstationRainfallDistributionCard
         minLength: 3;
       }> &
       Schema.Attribute.DefaultTo<'Dry Period'>;
-    footernote: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Rainfall pattern shows a bimodal distribution with peaks during the Southwest Monsoon (Apr-May) and Northeast Monsoon (Oct-Nov) periods.'>;
     highestrainfalllabel: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -1303,20 +1300,6 @@ export interface EstateSubstationRainfallDistributionCard
         minLength: 3;
       }> &
       Schema.Attribute.DefaultTo<'Highest Rainfall Period'>;
-    rainfallpatternlabel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-        minLength: 3;
-      }> &
-      Schema.Attribute.DefaultTo<'Rainfall Pattern'>;
-    rainfallpatternnamelabel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-        minLength: 3;
-      }> &
-      Schema.Attribute.DefaultTo<'Bimodal'>;
     sourcenote: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Source: Rainfall data recorded daily at the sub-station and reported to RRISL Biometry Division.'>;

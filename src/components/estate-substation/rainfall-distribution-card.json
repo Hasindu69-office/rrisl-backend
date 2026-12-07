@@ -113,30 +113,11 @@
       "maxLength": 100,
       "required": true
     },
-    "rainfallpatternlabel": {
-      "type": "string",
-      "default": "Rainfall Pattern",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "rainfallpatternnamelabel": {
-      "type": "string",
-      "default": "Bimodal",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
     "dataperiodlabel": {
       "type": "string",
       "default": "Data Period",
       "minLength": 3,
       "maxLength": 100,
-      "required": true
-    },
-    "footernote": {
-      "type": "string",
-      "default": "Rainfall pattern shows a bimodal distribution with peaks during the Southwest Monsoon (Apr-May) and Northeast Monsoon (Oct-Nov) periods.",
       "required": true
     }
   },
