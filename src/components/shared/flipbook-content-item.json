@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_shared_flipbook_content_items",
+  "info": {
+    "displayName": "flipbook-content-item",
+    "description": "A table-of-contents entry for a publication flipbook"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "text",
+      "required": true,
+      "minLength": 3
+    },
+    "Authors": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "StartPage": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "EndPage": {
+      "type": "integer",
+      "min": 1
+    },
+    "PrintedStartPage": {
+      "type": "integer",
+      "min": 1
+    },
+    "PrintedEndPage": {
+      "type": "integer",
+      "min": 1
+    },
+    "DisplayOrder": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    }
+  },
+  "config": {}
+}

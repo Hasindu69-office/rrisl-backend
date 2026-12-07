@@ -2167,6 +2167,62 @@ export interface SharedErrorMessage extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedFlipbookContentItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_flipbook_content_items';
+  info: {
+    description: 'A table-of-contents entry for a publication flipbook';
+    displayName: 'flipbook-content-item';
+  };
+  attributes: {
+    Authors: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    DisplayOrder: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    EndPage: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    PrintedEndPage: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    PrintedStartPage: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    StartPage: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    Title: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        minLength: 3;
+      }>;
+  };
+}
+
 export interface SharedHighlightedTitle extends Struct.ComponentSchema {
   collectionName: 'components_shared_highlighted_titles';
   info: {
@@ -2760,6 +2816,7 @@ declare module '@strapi/strapi' {
       'shared.donutchartlabel': SharedDonutchartlabel;
       'shared.emails': SharedEmails;
       'shared.error-message': SharedErrorMessage;
+      'shared.flipbook-content-item': SharedFlipbookContentItem;
       'shared.highlighted-title': SharedHighlightedTitle;
       'shared.language-switcher': SharedLanguageSwitcher;
       'shared.links': SharedLinks;

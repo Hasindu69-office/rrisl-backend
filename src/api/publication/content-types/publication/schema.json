@@ -99,6 +99,17 @@
       },
       "required": true,
       "default": true
+    },
+    "FlipbookContents": {
+      "type": "component",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "component": "shared.flipbook-content-item",
+      "repeatable": true,
+      "required": false
     }
   }
 }
