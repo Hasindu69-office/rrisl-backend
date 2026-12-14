@@ -12,6 +12,7 @@ import {
   sendIndependentNotifications,
   type DeliveryTask,
 } from '../../../utils/email-notifications';
+import { assertRecaptchaValid } from '../../../utils/recaptcha';
 import {
   buildAdminContactMessageEmail,
   buildUserContactMessageEmail,
@@ -83,6 +84,13 @@ export default factories.createCoreController(
   'api::contact-message.contact-message',
   ({ strapi }) => ({
     async create(ctx) {
+      await assertRecaptchaValid({
+        action: 'contact',
+        body: ctx.request.body,
+        remoteip: ctx.ip,
+        strapi,
+      });
+
       const response = await super.create(ctx);
       const payload = ctx.request.body?.data || {};
       const reference = getCreatedRecordReference(response, 'RRISL-CM');

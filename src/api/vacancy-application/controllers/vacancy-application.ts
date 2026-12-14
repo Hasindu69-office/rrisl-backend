@@ -4,6 +4,7 @@
 
 import { errors } from '@strapi/utils';
 import type { Core } from '@strapi/strapi';
+import { assertRecaptchaValid } from '../../../utils/recaptcha';
 
 const { ValidationError, ApplicationError } = errors;
 
@@ -28,6 +29,14 @@ export default {
     }
 
     const body = ctx.request?.body || {};
+
+    await assertRecaptchaValid({
+      action: 'vacancy',
+      body,
+      remoteip: ctx.ip,
+      strapi: strapi as Core.Strapi,
+    });
+
     const files = ctx.request?.files || {};
     const cvFile = getSingleFile(files.cv);
 
