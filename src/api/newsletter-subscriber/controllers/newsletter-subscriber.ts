@@ -10,6 +10,7 @@ import {
   sendIndependentNotifications,
   type DeliveryTask,
 } from '../../../utils/email-notifications';
+import { assertRecaptchaValid } from '../../../utils/recaptcha';
 import {
   buildAdminNewsletterSubscriberEmail,
   buildUserNewsletterSubscriberEmail,
@@ -69,6 +70,13 @@ export default factories.createCoreController(
   'api::newsletter-subscriber.newsletter-subscriber',
   ({ strapi }) => ({
     async create(ctx) {
+      await assertRecaptchaValid({
+        action: 'newsletter',
+        body: ctx.request.body,
+        remoteip: ctx.ip,
+        strapi,
+      });
+
       const response = await super.create(ctx);
       const payload = ctx.request.body?.data || {};
       const reference = getCreatedRecordReference(response, 'RRISL-NS');
