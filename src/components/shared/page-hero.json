@@ -8,7 +8,7 @@
     "PageTitle": {
       "type": "string",
       "minLength": 2,
-      "maxLength": 50
+      "maxLength": 100
     },
     "Breadcrumb": {
       "type": "component",
