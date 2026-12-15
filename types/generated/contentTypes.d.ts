@@ -3374,6 +3374,15 @@ export interface ApiFooterFooter extends Struct.SingleTypeSchema {
           localized: false;
         };
       }>;
+    ForInformation: Schema.Attribute.Component<
+      'footer.information-section',
+      false
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::footer.footer'>;
     publishedAt: Schema.Attribute.DateTime;

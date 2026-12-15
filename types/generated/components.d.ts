@@ -1506,6 +1506,11 @@ export interface FooterContactInfo extends Struct.ComponentSchema {
         maxLength: 255;
         minLength: 3;
       }>;
+    FaxNumber: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20;
+        minLength: 3;
+      }>;
     PhoneNumber: Schema.Attribute.Component<'footer.phone-lines', true> &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMax<
@@ -1521,6 +1526,63 @@ export interface FooterContactInfo extends Struct.ComponentSchema {
         minLength: 3;
       }> &
       Schema.Attribute.DefaultTo<'Contact us'>;
+  };
+}
+
+export interface FooterInformationItem extends Struct.ComponentSchema {
+  collectionName: 'components_footer_information_items';
+  info: {
+    displayName: 'information-item';
+    icon: 'information';
+  };
+  attributes: {
+    IconKey: Schema.Attribute.Enumeration<['rti', 'gic', 'phone']> &
+      Schema.Attribute.Required;
+    openinnewtab: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    Subtitle: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+      }>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 2;
+      }>;
+    URL: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 3;
+      }>;
+  };
+}
+
+export interface FooterInformationSection extends Struct.ComponentSchema {
+  collectionName: 'components_footer_information_sections';
+  info: {
+    displayName: 'information-section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'footer.information-item', true> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3;
+          min: 1;
+        },
+        number
+      >;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 3;
+      }> &
+      Schema.Attribute.DefaultTo<'For Information'>;
   };
 }
 
@@ -1557,7 +1619,6 @@ export interface FooterPhoneLines extends Struct.ComponentSchema {
   };
   attributes: {
     Label: Schema.Attribute.String &
-      Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 255;
         minLength: 3;
@@ -2789,6 +2850,8 @@ declare module '@strapi/strapi' {
       'estate-substation.yeardata': EstateSubstationYeardata;
       'estate-substation.yeildperformancecard': EstateSubstationYeildperformancecard;
       'footer.contact-info': FooterContactInfo;
+      'footer.information-item': FooterInformationItem;
+      'footer.information-section': FooterInformationSection;
       'footer.link-group': FooterLinkGroup;
       'footer.phone-lines': FooterPhoneLines;
       'home.about-section': HomeAboutSection;
