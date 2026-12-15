@@ -65,6 +65,17 @@
       "repeatable": false,
       "required": true
     },
+    "ForInformation": {
+      "type": "component",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "component": "footer.information-section",
+      "repeatable": false,
+      "required": false
+    },
     "AllrightsreserveText": {
       "type": "text",
       "pluginOptions": {

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_footer_information_sections",
+  "info": {
+    "displayName": "information-section",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "default": "For Information",
+      "minLength": 3,
+      "maxLength": 255,
+      "required": true
+    },
+    "Items": {
+      "type": "component",
+      "component": "footer.information-item",
+      "repeatable": true,
+      "required": true,
+      "min": 1,
+      "max": 3
+    }
+  },
+  "config": {}
+}

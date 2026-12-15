@@ -26,6 +26,12 @@
       "required": true,
       "max": 5
     },
+    "FaxNumber": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 20,
+      "required": false
+    },
     "EmailAddress": {
       "type": "email",
       "required": true,

@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_footer_information_items",
+  "info": {
+    "displayName": "information-item",
+    "icon": "information"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 255,
+      "required": true
+    },
+    "Subtitle": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "URL": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "required": true
+    },
+    "openinnewtab": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "IconKey": {
+      "type": "enumeration",
+      "enum": [
+        "rti",
+        "gic",
+        "phone"
+      ],
+      "required": true
+    }
+  },
+  "config": {}
+}
