@@ -2051,7 +2051,7 @@ export interface SharedBreadcrumbItem extends Struct.ComponentSchema {
       }>;
     label: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 50;
+        maxLength: 100;
         minLength: 2;
       }>;
   };
@@ -2329,7 +2329,7 @@ export interface SharedPageHero extends Struct.ComponentSchema {
     Breadcrumb: Schema.Attribute.Component<'shared.breadcrumb-item', true>;
     PageTitle: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 50;
+        maxLength: 100;
         minLength: 2;
       }>;
   };
