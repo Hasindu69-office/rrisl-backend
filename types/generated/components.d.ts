@@ -220,7 +220,7 @@ export interface ContactLocationcards extends Struct.ComponentSchema {
         minLength: 3;
       }> &
       Schema.Attribute.DefaultTo<'Postal Address'>;
-    gmapembedlink: Schema.Attribute.String & Schema.Attribute.Required;
+    gmapembedlink: Schema.Attribute.Text & Schema.Attribute.Required;
     hightlightedtext: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 100;
