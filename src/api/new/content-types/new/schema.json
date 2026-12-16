@@ -96,6 +96,16 @@
       "required": true,
       "default": false
     },
+    "showAsPopup": {
+      "type": "boolean",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "required": true,
+      "default": false
+    },
     "news_categories": {
       "type": "relation",
       "relation": "oneToMany",
