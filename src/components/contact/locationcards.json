@@ -44,7 +44,7 @@
       "required": true
     },
     "gmapembedlink": {
-      "type": "string",
+      "type": "text",
       "required": true
     }
   },
