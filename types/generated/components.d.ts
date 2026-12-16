@@ -2396,6 +2396,21 @@ export interface SharedPageHero extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedPointitem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_pointitems';
+  info: {
+    displayName: 'pointitem';
+  };
+  attributes: {
+    point: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 3;
+      }>;
+  };
+}
+
 export interface SharedPoints extends Struct.ComponentSchema {
   collectionName: 'components_shared_points';
   info: {
@@ -2713,6 +2728,11 @@ export interface SharedTitleandname extends Struct.ComponentSchema {
         maxLength: 255;
         minLength: 3;
       }>;
+    icon: Schema.Attribute.Media<'images'>;
+    image: Schema.Attribute.Media<'images'>;
+    points: Schema.Attribute.Component<'shared.pointitem', true>;
+    showbutton: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    showpoints: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     sortorder: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
         {
@@ -2885,6 +2905,7 @@ declare module '@strapi/strapi' {
       'shared.links': SharedLinks;
       'shared.page-content': SharedPageContent;
       'shared.page-hero': SharedPageHero;
+      'shared.pointitem': SharedPointitem;
       'shared.points': SharedPoints;
       'shared.publicationcards': SharedPublicationcards;
       'shared.quicklinks': SharedQuicklinks;

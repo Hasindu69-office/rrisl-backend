@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_pointitems",
+  "info": {
+    "displayName": "pointitem"
+  },
+  "options": {},
+  "attributes": {
+    "point": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "required": true
+    }
+  },
+  "config": {}
+}

@@ -21,10 +21,57 @@
       "type": "integer",
       "max": 100
     },
+    "showbutton": {
+      "type": "boolean",
+      "default": false,
+      "required": false
+    },
     "url": {
       "type": "string",
       "minLength": 3,
-      "maxLength": 255
+      "maxLength": 255,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "showbutton"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "showpoints": {
+      "type": "boolean",
+      "default": false,
+      "required": false
+    },
+    "points": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.pointitem",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "showpoints"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
     }
   },
   "config": {}
