@@ -72,18 +72,6 @@
       "maxLength": 100,
       "required": true
     },
-    "applyjoblabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Apply Job",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
     "overviewtitle": {
       "type": "string",
       "pluginOptions": {
@@ -152,78 +140,6 @@
         }
       },
       "default": "Download PDF",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "applyformtitle": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Apply For This Role",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "fullnamelabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Full Name",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "emaillabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Email",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "contactnumberlabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Contact Number",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "cvlabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Upload Your CV",
-      "minLength": 3,
-      "maxLength": 100,
-      "required": true
-    },
-    "submitlabel": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "default": "Send Application",
       "minLength": 3,
       "maxLength": 100,
       "required": true
