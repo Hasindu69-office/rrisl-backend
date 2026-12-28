@@ -1,4 +1,5 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
+import { closeExpiredVacancies } from './api/vacancy/services/close-expired-vacancies';
 
 export default {
   /**
@@ -16,5 +17,17 @@ export default {
    * This gives you an opportunity to set up your data model,
    * run jobs, or perform some special logic.
    */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    // The manual command runs the check itself after Strapi has loaded.
+    if (process.env.RRISL_MANUAL_VACANCY_CLOSE === 'true') {
+      return;
+    }
+
+    try {
+      await closeExpiredVacancies(strapi);
+    } catch (error) {
+      strapi.log.error('Failed to close expired vacancies on startup. The scheduled job will retry.');
+      strapi.log.error(error);
+    }
+  },
 };
