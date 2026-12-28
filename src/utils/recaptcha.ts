@@ -6,7 +6,7 @@ const SITEVERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
 const CLIENT_ERROR_MESSAGE = 'Verification failed. Please try again.';
 const DEFAULT_MIN_SCORE = 0.5;
 
-export type RecaptchaAction = 'newsletter' | 'contact' | 'vacancy';
+export type RecaptchaAction = 'newsletter' | 'contact';
 
 type SiteVerifyResponse = {
   success?: boolean;
@@ -50,7 +50,7 @@ function getMinScore(): number {
 
 /**
  * Reads the reCAPTCHA token from JSON (`body.recaptchaToken` or `body.data.recaptchaToken`)
- * or multipart form fields (vacancy apply).
+ * or multipart form fields.
  */
 export function extractRecaptchaToken(body: unknown): string {
   if (!body || typeof body !== 'object') {
