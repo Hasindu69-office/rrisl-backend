@@ -37,6 +37,11 @@
       "required": true,
       "minLength": 3,
       "maxLength": 255
+    },
+    "SecondaryEmailAddress": {
+      "type": "email",
+      "required": false,
+      "maxLength": 255
     }
   },
   "config": {}

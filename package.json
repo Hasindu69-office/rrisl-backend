@@ -116,6 +116,7 @@
     "update-asd-achievements": "node scripts/departments/advisory-services/update-achievements.js",
     "update-asd-publications": "node scripts/departments/advisory-services/update-publications.js",
     "update-asd-recommendations": "node scripts/departments/advisory-services/update-recommendations.js",
+    "update-footer-secondary-email": "node scripts/update-footer-secondary-email.js",
     "update-library-page": "node scripts/library/update-library-page.js",
     "update-journal-2015-flipbook-contents": "node scripts/e-publications/update-journal-2015-flipbook-contents.js",
     "update-journal-2016-flipbook-contents": "node scripts/e-publications/update-journal-2016-flipbook-contents.js",
