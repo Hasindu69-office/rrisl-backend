@@ -8924,6 +8924,16 @@ export interface ApiVacancyVacancy extends Struct.CollectionTypeSchema {
         minLength: 3;
       }>;
     publishedAt: Schema.Attribute.DateTime;
+    responsibilitiestitle: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 100;
+        minLength: 3;
+      }>;
     responsibilityblocks: Schema.Attribute.Component<'vacancy.lists', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -8945,6 +8955,16 @@ export interface ApiVacancyVacancy extends Struct.CollectionTypeSchema {
         i18n: {
           localized: true;
         };
+      }>;
+    skillstitle: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 100;
+        minLength: 3;
       }>;
     slug: Schema.Attribute.UID<'title'> &
       Schema.Attribute.Required &

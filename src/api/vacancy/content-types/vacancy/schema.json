@@ -113,6 +113,16 @@
       "minLength": 10,
       "required": true
     },
+    "responsibilitiestitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "minLength": 3,
+      "maxLength": 100
+    },
     "responsibilityblocks": {
       "type": "component",
       "pluginOptions": {
@@ -122,6 +132,16 @@
       },
       "component": "vacancy.lists",
       "repeatable": true
+    },
+    "skillstitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "minLength": 3,
+      "maxLength": 100
     },
     "skillsblocks": {
       "type": "component",
