@@ -1519,6 +1519,10 @@ export interface FooterContactInfo extends Struct.ComponentSchema {
         },
         number
       >;
+    SecondaryEmailAddress: Schema.Attribute.Email &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+      }>;
     Title: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
