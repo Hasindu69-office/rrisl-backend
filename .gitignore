@@ -38,6 +38,7 @@ $RECYCLE.BIN/
 
 *.7z
 *.csv
+!scripts/staff-directory/*.csv
 *.dat
 *.dmg
 *.gz

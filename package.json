@@ -12,6 +12,7 @@
     "start": "strapi start",
     "strapi": "strapi",
     "close-expired-vacancies": "node scripts/close-expired-vacancies.js",
+    "import-staff-directory": "node scripts/staff-directory/import-staff.js",
     "update-plant-science-overview": "node scripts/update-plant-science-overview.js",
     "update-plant-science-staff": "node scripts/update-plant-science-staff.js",
     "update-plant-science-services": "node scripts/update-plant-science-services.js",
